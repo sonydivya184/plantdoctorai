@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PlantDoctor AI</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="glass-card">
+
+        <h1>🌱 PlantDoctor AI</h1>
+
+        <p class="subtitle">
+
+            Smart Agriculture Monitoring System
+
+        </p>
+
+        <form action="/predict"
+              method="POST">
+
+            <div class="input-row">
+
+                <input type="text"
+                       name="plant"
+                       placeholder="Plant Name"
+                       required>
+
+                <input type="number"
+                       name="moisture"
+                       placeholder="Moisture"
+                       required>
+
+                <input type="number"
+                       name="nutrients"
+                       placeholder="Nutrients"
+                       required>
+
+                <input type="number"
+                       name="salt"
+                       placeholder="Salt"
+                       required>
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="button"
+                        onclick="startVoice()"
+                        class="voice-btn">
+
+                    🎤 Voice Input
+
+                </button>
+
+                <button type="submit"
+                        class="analyze-btn">
+
+                    Analyze Plant
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+
+</html>

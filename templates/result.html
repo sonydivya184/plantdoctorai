@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PlantDoctor AI Report</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="report-container">
+
+    <div class="glass-card">
+
+        <h1 class="report-title">
+
+            🌿 AI Plant Health Report
+
+        </h1>
+
+        <h2 class="plant-name">
+
+            {{ plant }}
+
+        </h2>
+
+        <div class="report-grid">
+
+            <div class="report-box">
+                <h3>Disease</h3>
+                <p>{{ disease }}</p>
+            </div>
+
+            <div class="report-box">
+                <h3>Status</h3>
+                <p>{{ status }}</p>
+            </div>
+
+            <div class="report-box">
+                <h3>Fertilizer</h3>
+                <p>{{ fertilizer }}</p>
+            </div>
+
+            <div class="report-box">
+                <h3>Amount</h3>
+                <p>{{ amount }}</p>
+            </div>
+
+            <div class="report-box">
+                <h3>Solution</h3>
+                <p>{{ solution }}</p>
+            </div>
+
+            <div class="report-box">
+                <h3>Recovery Time</h3>
+                <p>{{ recovery }}</p>
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <button onclick="speakReport()"
+                    class="voice-btn">
+
+                🎤 Listen Report
+
+            </button>
+
+            <a href="/">
+
+                <button class="back-btn">
+
+                    🔙 Back
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function speakReport(){
+
+    let text = `
+    Plant Name: {{ plant }}.
+    Disease: {{ disease }}.
+    Status: {{ status }}.
+    Fertilizer: {{ fertilizer }}.
+    Fertilizer Amount: {{ amount }}.
+    Solution: {{ solution }}.
+    Recovery Time: {{ recovery }}.
+    `;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+
+    speech.rate = 1;
+
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+</script>
+
+</body>
+
+</html>
